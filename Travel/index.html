@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Incredible India – Explore Top Destinations</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇮🇳</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary: #FF6B35;
+      --secondary: #1A365D;
+      --accent: #F7B801;
+      --dark: #0D1B2A;
+      --light: #FFF8F0;
+    }
+    
+    * {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: var(--light);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 4px;
+    }
+    
+    /* Hero Pattern Overlay */
+    .hero-pattern {
+      background-image: 
+        linear-gradient(135deg, rgba(255,107,53,0.9) 0%, rgba(26,54,93,0.85) 50%, rgba(13,27,42,0.9) 100%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    
+    /* Mandala decoration */
+    .mandala-bg {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='none' stroke='%23FF6B35' stroke-width='0.5' opacity='0.1'/%3E%3Ccircle cx='50' cy='50' r='35' fill='none' stroke='%23FF6B35' stroke-width='0.5' opacity='0.1'/%3E%3Ccircle cx='50' cy='50' r='25' fill='none' stroke='%23FF6B35' stroke-width='0.5' opacity='0.1'/%3E%3C/svg%3E");
+    }
+    
+    /* Card Animations */
+    .destination-card {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .destination-card:hover {
+      transform: translateY(-12px) scale(1.02);
+    }
+    
+    .destination-card:hover .card-image {
+      transform: scale(1.1);
+    }
+    
+    .destination-card:hover .card-overlay {
+      opacity: 1;
+    }
+    
+    /* Gallery Lightbox */
+    .gallery-item {
+      transition: all 0.3s ease;
+    }
+    
+    .gallery-item:hover {
+      transform: scale(1.05);
+      z-index: 10;
+    }
+    
+    /* Tab animations */
+    .tab-content {
+      animation: fadeIn 0.4s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Floating animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .float-animation {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    /* Pulse animation for CTA */
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255,107,53,0.4); }
+      50% { box-shadow: 0 0 20px 10px rgba(255,107,53,0.2); }
+    }
+    
+    .pulse-glow {
+      animation: pulse-glow 2s infinite;
+    }
+    
+    /* Modal styles */
+    .modal-backdrop {
+      backdrop-filter: blur(8px);
+    }
+    
+    /* Progress bar for scroll */
+    .scroll-progress {
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+    
+    /* Dark mode styles */
+    .dark-mode {
+      --light: #0D1B2A;
+      --dark: #FFF8F0;
+    }
+    
+    .dark-mode body {
+      background-color: #0D1B2A;
+      color: #FFF8F0;
+    }
+    
+    /* Decorative elements */
+    .rangoli-border {
+      border-image: repeating-linear-gradient(45deg, var(--primary), var(--primary) 10px, var(--accent) 10px, var(--accent) 20px) 10;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full w-full overflow-auto bg-[#FFF8F0] text-[#0D1B2A]"><!-- Scroll Progress Bar -->
+  <div id="scrollProgress" class="scroll-progress fixed top-0 left-0 w-full h-1 bg-gradient-to-r from-[#FF6B35] via-[#F7B801] to-[#FF6B35] z-50"></div><!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-40 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 md:h-20"><!-- Logo --> <a href="#home" class="flex items-center space-x-2"> <span class="text-2xl md:text-3xl">🇮🇳</span> <span class="font-display font-bold text-lg md:text-xl text-white">Incredible India</span> </a> <!-- Desktop Navigation -->
+     <div class="hidden lg:flex items-center space-x-6"><a href="#home" class="nav-link text-white/90 hover:text-white transition-colors font-medium">Home</a> <a href="#destinations" class="nav-link text-white/90 hover:text-white transition-colors font-medium">Destinations</a> <a href="#experiences" class="nav-link text-white/90 hover:text-white transition-colors font-medium">Experiences</a> <a href="#gallery" class="nav-link text-white/90 hover:text-white transition-colors font-medium">Gallery</a> <a href="#planner" class="nav-link text-white/90 hover:text-white transition-colors font-medium">Budget Planner</a> <a href="#about" class="nav-link text-white/90 hover:text-white transition-colors font-medium">About</a> <a href="#contact" class="nav-link text-white/90 hover:text-white transition-colors font-medium">Contact</a> <button id="darkModeToggle" class="p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"> <i class="fas fa-moon text-white"></i> </button>
+     </div><!-- Mobile Menu Button --> <button id="mobileMenuBtn" class="lg:hidden p-2 text-white"> <i class="fas fa-bars text-xl"></i> </button>
+    </div>
+   </div><!-- Mobile Menu -->
+   <div id="mobileMenu" class="hidden lg:hidden bg-[#1A365D]/95 backdrop-blur-lg">
+    <div class="px-4 py-4 space-y-3"><a href="#home" class="block py-2 text-white/90 hover:text-white transition-colors">Home</a> <a href="#destinations" class="block py-2 text-white/90 hover:text-white transition-colors">Destinations</a> <a href="#experiences" class="block py-2 text-white/90 hover:text-white transition-colors">Experiences</a> <a href="#gallery" class="block py-2 text-white/90 hover:text-white transition-colors">Gallery</a> <a href="#planner" class="block py-2 text-white/90 hover:text-white transition-colors">Budget Planner</a> <a href="#about" class="block py-2 text-white/90 hover:text-white transition-colors">About</a> <a href="#contact" class="block py-2 text-white/90 hover:text-white transition-colors">Contact</a>
+    </div>
+   </div>
+  </nav><!-- Hero Section -->
+  <section id="home" class="relative min-h-screen hero-pattern flex items-center justify-center overflow-hidden"><!-- Decorative Elements -->
+   <div class="absolute top-20 left-10 w-32 h-32 opacity-20 float-animation">
+    <svg viewbox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="45" fill="none" stroke="#F7B801" stroke-width="2" /> <circle cx="50" cy="50" r="35" fill="none" stroke="#F7B801" stroke-width="1.5" /> <circle cx="50" cy="50" r="25" fill="none" stroke="#F7B801" stroke-width="1" /> <path d="M50 5 L50 95 M5 50 L95 50 M15 15 L85 85 M85 15 L15 85" stroke="#F7B801" stroke-width="0.5" />
+    </svg>
+   </div>
+   <div class="absolute bottom-20 right-10 w-40 h-40 opacity-20 float-animation" style="animation-delay: 1s;">
+    <svg viewbox="0 0 100 100" class="w-full h-full"><polygon points="50,5 61,40 98,40 68,62 79,97 50,75 21,97 32,62 2,40 39,40" fill="none" stroke="#FF6B35" stroke-width="1.5" />
+    </svg>
+   </div>
+   <div class="relative z-10 text-center px-4 max-w-5xl mx-auto"><!-- Ashoka Chakra -->
+    <div class="mb-6 inline-block">
+     <svg class="w-20 h-20 md:w-24 md:h-24 mx-auto animate-spin" style="animation-duration: 20s;" viewbox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="#F7B801" stroke-width="3" /> <circle cx="50" cy="50" r="8" fill="#F7B801" /> <g stroke="#F7B801" stroke-width="2">
+       <line x1="50" y1="5" x2="50" y2="20" />
+       <line x1="50" y1="80" x2="50" y2="95" />
+       <line x1="5" y1="50" x2="20" y2="50" />
+       <line x1="80" y1="50" x2="95" y2="50" />
+       <line x1="18" y1="18" x2="29" y2="29" />
+       <line x1="71" y1="71" x2="82" y2="82" />
+       <line x1="82" y1="18" x2="71" y2="29" />
+       <line x1="29" y1="71" x2="18" y2="82" />
+       <line x1="50" y1="5" x2="58" y2="25" transform="rotate(15 50 50)" />
+       <line x1="50" y1="5" x2="58" y2="25" transform="rotate(30 50 50)" />
+       <line x1="50" y1="5" x2="58" y2="25" transform="rotate(60 50 50)" />
+       <line x1="50" y1="5" x2="58" y2="25" transform="rotate(75 50 50)" />
+       <line x1="50" y1="5" x2="58" y2="25" transform="rotate(105 50 50)" />
+       <line x1="50" y1="5" x2="58" y2="25" transform="rotate(120 50 50)" />
+       <line x1="50" y1="5" x2="58" y2="25" transform="rotate(150 50 50)" />
+       <line x1="50" y1="5" x2="58" y2="25" transform="rotate(165 50 50)" />
+       <line x1="50" y1="5" x2="58" y2="25" transform="rotate(195 50 50)" />
+       <line x1="50" y1="5" x2="58" y2="25" transform="rotate(210 50 50)" />
+       <line x1="50" y1="5" x2="58" y2="25" transform="rotate(240 50 50)" />
+       <line x1="50" y1="5" x2="58" y2="25" transform="rotate(255 50 50)" />
+       <line x1="50" y1="5" x2="58" y2="25" transform="rotate(285 50 50)" />
+       <line x1="50" y1="5" x2="58" y2="25" transform="rotate(300 50 50)" />
+       <line x1="50" y1="5" x2="58" y2="25" transform="rotate(330 50 50)" />
+       <line x1="50" y1="5" x2="58" y2="25" transform="rotate(345 50 50)" />
+      </g>
+     </svg>
+    </div>
+    <h1 id="heroTitle" class="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-4 tracking-tight">Incredible India</h1>
+    <p id="heroSubtitle" class="text-lg md:text-xl lg:text-2xl text-white/90 mb-8 max-w-2xl mx-auto font-light">Explore the beauty, culture, and diversity of India – Where every journey tells a story</p><!-- Stats -->
+    <div class="flex flex-wrap justify-center gap-6 md:gap-12 mb-10">
+     <div class="text-center">
+      <div class="text-3xl md:text-4xl font-bold text-[#F7B801]">
+       29+
+      </div>
+      <div class="text-white/70 text-sm">
+       States
+      </div>
+     </div>
+     <div class="text-center">
+      <div class="text-3xl md:text-4xl font-bold text-[#F7B801]">
+       40+
+      </div>
+      <div class="text-white/70 text-sm">
+       UNESCO Sites
+      </div>
+     </div>
+     <div class="text-center">
+      <div class="text-3xl md:text-4xl font-bold text-[#F7B801]">
+       7500km
+      </div>
+      <div class="text-white/70 text-sm">
+       Coastline
+      </div>
+     </div>
+     <div class="text-center">
+      <div class="text-3xl md:text-4xl font-bold text-[#F7B801]">
+       5000+
+      </div>
+      <div class="text-white/70 text-sm">
+       Years History
+      </div>
+     </div>
+    </div><a href="#destinations" id="ctaButton" class="inline-flex items-center gap-3 bg-[#FF6B35] hover:bg-[#e55a2b] text-white px-8 py-4 rounded-full font-semibold text-lg transition-all pulse-glow hover:scale-105"> <span>Explore Destinations</span> <i class="fas fa-arrow-right"></i> </a>
+   </div><!-- Scroll Indicator -->
+   <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/60 animate-bounce"><i class="fas fa-chevron-down text-2xl"></i>
+   </div>
+  </section><!-- Destinations Section -->
+  <section id="destinations" class="py-20 bg-[#FFF8F0] mandala-bg">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><!-- Section Header -->
+    <div class="text-center mb-16"><span class="inline-block px-4 py-1 bg-[#FF6B35]/10 text-[#FF6B35] rounded-full text-sm font-medium mb-4"> Popular Destinations </span>
+     <h2 class="font-display text-4xl md:text-5xl font-bold text-[#1A365D] mb-4">Discover India's Treasures</h2>
+     <p class="text-[#0D1B2A]/70 max-w-2xl mx-auto">From pristine beaches to majestic mountains, ancient temples to modern cities – explore the diverse landscapes that make India truly incredible.</p>
+    </div><!-- Filter Tabs -->
+    <div class="flex flex-wrap justify-center gap-3 mb-12"><button onclick="filterDestinations('all')" class="filter-btn active px-5 py-2 rounded-full bg-[#1A365D] text-white font-medium transition-all hover:bg-[#FF6B35]" data-filter="all"> All Destinations </button> <button onclick="filterDestinations('beach')" class="filter-btn px-5 py-2 rounded-full bg-white text-[#1A365D] font-medium transition-all hover:bg-[#FF6B35] hover:text-white shadow-md" data-filter="beach"> ��️ Beaches </button> <button onclick="filterDestinations('mountain')" class="filter-btn px-5 py-2 rounded-full bg-white text-[#1A365D] font-medium transition-all hover:bg-[#FF6B35] hover:text-white shadow-md" data-filter="mountain"> 🏔️ Mountains </button> <button onclick="filterDestinations('heritage')" class="filter-btn px-5 py-2 rounded-full bg-white text-[#1A365D] font-medium transition-all hover:bg-[#FF6B35] hover:text-white shadow-md" data-filter="heritage"> 🏛️ Heritage </button> <button onclick="filterDestinations('spiritual')" class="filter-btn px-5 py-2 rounded-full bg-white text-[#1A365D] font-medium transition-all hover:bg-[#FF6B35] hover:text-white shadow-md" data-filter="spiritual"> 🕉️ Spiritual </button>
+    </div><!-- Destinations Grid -->
+    <div id="destinationsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"><!-- Cards will be generated by JavaScript -->
+    </div>
+   </div>
+  </section><!-- Experiences Section -->
+  <section id="experiences" class="py-20 bg-gradient-to-b from-[#1A365D] to-[#0D1B2A]">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16"><span class="inline-block px-4 py-1 bg-[#F7B801]/20 text-[#F7B801] rounded-full text-sm font-medium mb-4"> Things To Do </span>
+     <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-4">Unforgettable Experiences</h2>
+     <p class="text-white/70 max-w-2xl mx-auto">India offers experiences that stay with you forever – from spiritual awakening to adrenaline-pumping adventures.</p>
+    </div><!-- Experience Tabs -->
+    <div class="bg-white/5 backdrop-blur-lg rounded-3xl p-6 md:p-10">
+     <div class="flex flex-wrap justify-center gap-2 md:gap-4 mb-8 border-b border-white/10 pb-6"><button onclick="showExperience('beaches')" class="exp-tab active px-4 md:px-6 py-3 rounded-xl bg-[#FF6B35] text-white font-medium transition-all" data-tab="beaches"> <i class="fas fa-umbrella-beach mr-2"></i>Beaches </button> <button onclick="showExperience('hills')" class="exp-tab px-4 md:px-6 py-3 rounded-xl bg-white/10 text-white/80 font-medium transition-all hover:bg-white/20" data-tab="hills"> <i class="fas fa-mountain mr-2"></i>Hill Stations </button> <button onclick="showExperience('heritage')" class="exp-tab px-4 md:px-6 py-3 rounded-xl bg-white/10 text-white/80 font-medium transition-all hover:bg-white/20" data-tab="heritage"> <i class="fas fa-landmark mr-2"></i>Heritage </button> <button onclick="showExperience('spiritual')" class="exp-tab px-4 md:px-6 py-3 rounded-xl bg-white/10 text-white/80 font-medium transition-all hover:bg-white/20" data-tab="spiritual"> <i class="fas fa-om mr-2"></i>Spiritual </button> <button onclick="showExperience('adventure')" class="exp-tab px-4 md:px-6 py-3 rounded-xl bg-white/10 text-white/80 font-medium transition-all hover:bg-white/20" data-tab="adventure"> <i class="fas fa-hiking mr-2"></i>Adventure </button>
+     </div>
+     <div id="experienceContent" class="tab-content"><!-- Content will be generated by JavaScript -->
+     </div>
+    </div>
+   </div>
+  </section><!-- Best Time to Travel -->
+  <section id="bestTime" class="py-20 bg-[#FFF8F0]">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16"><span class="inline-block px-4 py-1 bg-[#FF6B35]/10 text-[#FF6B35] rounded-full text-sm font-medium mb-4"> Plan Your Trip </span>
+     <h2 class="font-display text-4xl md:text-5xl font-bold text-[#1A365D] mb-4">Best Time to Visit India</h2>
+     <p class="text-[#0D1B2A]/70 max-w-2xl mx-auto">India's diverse climate means there's always a perfect destination waiting for you, no matter the season.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8"><!-- Winter -->
+     <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-3xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+      <div class="w-16 h-16 bg-blue-500 rounded-2xl flex items-center justify-center mb-6"><i class="fas fa-snowflake text-white text-2xl"></i>
+      </div>
+      <h3 class="font-display text-2xl font-bold text-[#1A365D] mb-3">Winter Season</h3>
+      <p class="text-blue-600 font-medium mb-4">October - February</p>
+      <p class="text-[#0D1B2A]/70 mb-6">The peak tourist season with pleasant weather across most of India. Perfect for exploring heritage sites, beaches, and wildlife.</p>
+      <div class="space-y-2">
+       <div class="flex items-center gap-2 text-sm text-[#0D1B2A]/80"><i class="fas fa-check-circle text-blue-500"></i> <span>Rajasthan &amp; North India</span>
+       </div>
+       <div class="flex items-center gap-2 text-sm text-[#0D1B2A]/80"><i class="fas fa-check-circle text-blue-500"></i> <span>Goa &amp; Kerala Beaches</span>
+       </div>
+       <div class="flex items-center gap-2 text-sm text-[#0D1B2A]/80"><i class="fas fa-check-circle text-blue-500"></i> <span>Wildlife Safaris</span>
+       </div>
+      </div>
+     </div><!-- Summer -->
+     <div class="bg-gradient-to-br from-orange-50 to-yellow-100 rounded-3xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+      <div class="w-16 h-16 bg-[#FF6B35] rounded-2xl flex items-center justify-center mb-6"><i class="fas fa-sun text-white text-2xl"></i>
+      </div>
+      <h3 class="font-display text-2xl font-bold text-[#1A365D] mb-3">Summer Season</h3>
+      <p class="text-[#FF6B35] font-medium mb-4">March - June</p>
+      <p class="text-[#0D1B2A]/70 mb-6">Escape the heat in the cool hill stations. Perfect time for mountain adventures, Ladakh expeditions, and valley explorations.</p>
+      <div class="space-y-2">
+       <div class="flex items-center gap-2 text-sm text-[#0D1B2A]/80"><i class="fas fa-check-circle text-[#FF6B35]"></i> <span>Shimla &amp; Manali</span>
+       </div>
+       <div class="flex items-center gap-2 text-sm text-[#0D1B2A]/80"><i class="fas fa-check-circle text-[#FF6B35]"></i> <span>Leh-Ladakh</span>
+       </div>
+       <div class="flex items-center gap-2 text-sm text-[#0D1B2A]/80"><i class="fas fa-check-circle text-[#FF6B35]"></i> <span>Darjeeling &amp; Sikkim</span>
+       </div>
+      </div>
+     </div><!-- Monsoon -->
+     <div class="bg-gradient-to-br from-green-50 to-emerald-100 rounded-3xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+      <div class="w-16 h-16 bg-emerald-500 rounded-2xl flex items-center justify-center mb-6"><i class="fas fa-cloud-rain text-white text-2xl"></i>
+      </div>
+      <h3 class="font-display text-2xl font-bold text-[#1A365D] mb-3">Monsoon Season</h3>
+      <p class="text-emerald-600 font-medium mb-4">July - September</p>
+      <p class="text-[#0D1B2A]/70 mb-6">Experience India's magical green season. Waterfalls come alive, and Ayurvedic treatments are at their best in Kerala.</p>
+      <div class="space-y-2">
+       <div class="flex items-center gap-2 text-sm text-[#0D1B2A]/80"><i class="fas fa-check-circle text-emerald-500"></i> <span>Kerala Backwaters</span>
+       </div>
+       <div class="flex items-center gap-2 text-sm text-[#0D1B2A]/80"><i class="fas fa-check-circle text-emerald-500"></i> <span>Western Ghats</span>
+       </div>
+       <div class="flex items-center gap-2 text-sm text-[#0D1B2A]/80"><i class="fas fa-check-circle text-emerald-500"></i> <span>Valley of Flowers</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Travel Gallery -->
+  <section id="gallery" class="py-20 bg-[#0D1B2A]">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16"><span class="inline-block px-4 py-1 bg-[#F7B801]/20 text-[#F7B801] rounded-full text-sm font-medium mb-4"> Visual Journey </span>
+     <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-4">Travel Gallery</h2>
+     <p class="text-white/70 max-w-2xl mx-auto">A glimpse into the visual splendor of India through stunning imagery from across the country.</p>
+    </div>
+    <div id="galleryGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"><!-- Gallery items will be generated by JavaScript -->
+    </div>
+   </div>
+  </section><!-- Budget Planner -->
+  <section id="planner" class="py-20 bg-gradient-to-br from-[#FFF8F0] to-[#FFE4D1]">
+   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12"><span class="inline-block px-4 py-1 bg-[#FF6B35]/10 text-[#FF6B35] rounded-full text-sm font-medium mb-4"> Plan Smart </span>
+     <h2 class="font-display text-4xl md:text-5xl font-bold text-[#1A365D] mb-4">Budget Planner</h2>
+     <p class="text-[#0D1B2A]/70 max-w-2xl mx-auto">Get an estimated cost for your Indian adventure. Plan your budget wisely!</p>
+    </div>
+    <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+     <form id="budgetForm" class="space-y-8"><!-- Destination -->
+      <div><label for="destination" class="block text-[#1A365D] font-semibold mb-3"> <i class="fas fa-map-marker-alt text-[#FF6B35] mr-2"></i>Select Destination </label> <select id="destination" class="w-full px-5 py-4 rounded-xl border-2 border-[#1A365D]/10 focus:border-[#FF6B35] focus:ring-0 transition-colors bg-[#FFF8F0]"> <option value="">Choose a destination</option> <option value="goa">Goa</option> <option value="kerala">Kerala</option> <option value="jaipur">Jaipur</option> <option value="agra">Agra</option> <option value="delhi">Delhi</option> <option value="manali">Manali</option> <option value="shimla">Shimla</option> <option value="ladakh">Leh-Ladakh</option> <option value="varanasi">Varanasi</option> <option value="rishikesh">Rishikesh</option> <option value="udaipur">Udaipur</option> <option value="mumbai">Mumbai</option> <option value="kolkata">Kolkata</option> <option value="darjeeling">Darjeeling</option> <option value="andaman">Andaman &amp; Nicobar</option> </select>
+      </div><!-- Number of Days -->
+      <div><label for="days" class="block text-[#1A365D] font-semibold mb-3"> <i class="fas fa-calendar-alt text-[#FF6B35] mr-2"></i>Number of Days </label>
+       <div class="flex items-center gap-4"><input type="range" id="days" min="1" max="14" value="5" class="flex-1 h-3 rounded-full appearance-none bg-[#1A365D]/10 cursor-pointer" oninput="updateDaysDisplay()"> <span id="daysDisplay" class="w-16 text-center text-2xl font-bold text-[#FF6B35]">5</span>
+       </div>
+      </div><!-- Travel Type -->
+      <div><label class="block text-[#1A365D] font-semibold mb-3"> <i class="fas fa-suitcase text-[#FF6B35] mr-2"></i>Travel Style </label>
+       <div class="grid grid-cols-3 gap-4"><label class="relative cursor-pointer"> <input type="radio" name="travelType" value="budget" class="peer sr-only" checked>
+         <div class="p-4 rounded-xl border-2 border-[#1A365D]/10 text-center transition-all peer-checked:border-[#FF6B35] peer-checked:bg-[#FF6B35]/5"><i class="fas fa-backpack text-2xl text-[#1A365D]/50 peer-checked:text-[#FF6B35] mb-2"></i>
+          <div class="font-semibold text-[#1A365D]">
+           Budget
+          </div>
+          <div class="text-sm text-[#0D1B2A]/50">
+           Hostels &amp; local food
+          </div>
+         </div></label> <label class="relative cursor-pointer"> <input type="radio" name="travelType" value="standard" class="peer sr-only">
+         <div class="p-4 rounded-xl border-2 border-[#1A365D]/10 text-center transition-all peer-checked:border-[#FF6B35] peer-checked:bg-[#FF6B35]/5"><i class="fas fa-hotel text-2xl text-[#1A365D]/50 peer-checked:text-[#FF6B35] mb-2"></i>
+          <div class="font-semibold text-[#1A365D]">
+           Standard
+          </div>
+          <div class="text-sm text-[#0D1B2A]/50">
+           3-star hotels
+          </div>
+         </div></label> <label class="relative cursor-pointer"> <input type="radio" name="travelType" value="luxury" class="peer sr-only">
+         <div class="p-4 rounded-xl border-2 border-[#1A365D]/10 text-center transition-all peer-checked:border-[#FF6B35] peer-checked:bg-[#FF6B35]/5"><i class="fas fa-crown text-2xl text-[#1A365D]/50 peer-checked:text-[#FF6B35] mb-2"></i>
+          <div class="font-semibold text-[#1A365D]">
+           Luxury
+          </div>
+          <div class="text-sm text-[#0D1B2A]/50">
+           5-star resorts
+          </div>
+         </div></label>
+       </div>
+      </div><!-- Calculate Button --> <button type="submit" class="w-full bg-gradient-to-r from-[#FF6B35] to-[#F7B801] text-white py-4 rounded-xl font-bold text-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2"> <i class="fas fa-calculator"></i> Calculate Budget </button>
+     </form><!-- Result -->
+     <div id="budgetResult" class="hidden mt-8 p-6 bg-gradient-to-br from-[#1A365D] to-[#0D1B2A] rounded-2xl text-white">
+      <h3 class="font-display text-2xl font-bold mb-4 text-center">Estimated Budget</h3>
+      <div class="grid grid-cols-2 gap-4 mb-6">
+       <div class="bg-white/10 rounded-xl p-4 text-center">
+        <div class="text-white/60 text-sm mb-1">
+         Accommodation
+        </div>
+        <div id="accCost" class="text-xl font-bold text-[#F7B801]">
+         ₹0
+        </div>
+       </div>
+       <div class="bg-white/10 rounded-xl p-4 text-center">
+        <div class="text-white/60 text-sm mb-1">
+         Food &amp; Dining
+        </div>
+        <div id="foodCost" class="text-xl font-bold text-[#F7B801]">
+         ₹0
+        </div>
+       </div>
+       <div class="bg-white/10 rounded-xl p-4 text-center">
+        <div class="text-white/60 text-sm mb-1">
+         Transportation
+        </div>
+        <div id="transCost" class="text-xl font-bold text-[#F7B801]">
+         ₹0
+        </div>
+       </div>
+       <div class="bg-white/10 rounded-xl p-4 text-center">
+        <div class="text-white/60 text-sm mb-1">
+         Activities
+        </div>
+        <div id="actCost" class="text-xl font-bold text-[#F7B801]">
+         ₹0
+        </div>
+       </div>
+      </div>
+      <div class="border-t border-white/20 pt-4 text-center">
+       <div class="text-white/60 text-sm mb-1">
+        Total Estimated Cost
+       </div>
+       <div id="totalCost" class="text-4xl font-bold text-[#FF6B35]">
+        ₹0
+       </div>
+       <div class="text-white/50 text-sm mt-2">
+        *Approximate cost per person
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Travel Tips -->
+  <section id="tips" class="py-20 bg-[#1A365D]">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16"><span class="inline-block px-4 py-1 bg-[#F7B801]/20 text-[#F7B801] rounded-full text-sm font-medium mb-4"> Travel Smart </span>
+     <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-4">Essential Travel Tips</h2>
+     <p class="text-white/70 max-w-2xl mx-auto">Make your Indian journey smooth and memorable with these helpful tips and guidelines.</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6"><!-- Safety -->
+     <div class="bg-white/5 backdrop-blur-lg rounded-2xl p-6 hover:bg-white/10 transition-colors">
+      <div class="w-14 h-14 bg-red-500/20 rounded-xl flex items-center justify-center mb-4"><i class="fas fa-shield-alt text-red-400 text-2xl"></i>
+      </div>
+      <h3 class="text-xl font-bold text-white mb-3">Safety Tips</h3>
+      <ul class="space-y-2 text-white/70 text-sm">
+       <li class="flex items-start gap-2"><i class="fas fa-check text-[#F7B801] mt-1 flex-shrink-0"></i> <span>Keep copies of important documents</span></li>
+       <li class="flex items-start gap-2"><i class="fas fa-check text-[#F7B801] mt-1 flex-shrink-0"></i> <span>Use registered taxis and transport</span></li>
+       <li class="flex items-start gap-2"><i class="fas fa-check text-[#F7B801] mt-1 flex-shrink-0"></i> <span>Stay aware of your surroundings</span></li>
+       <li class="flex items-start gap-2"><i class="fas fa-check text-[#F7B801] mt-1 flex-shrink-0"></i> <span>Register with your embassy if needed</span></li>
+      </ul>
+     </div><!-- Culture -->
+     <div class="bg-white/5 backdrop-blur-lg rounded-2xl p-6 hover:bg-white/10 transition-colors">
+      <div class="w-14 h-14 bg-purple-500/20 rounded-xl flex items-center justify-center mb-4"><i class="fas fa-hands-praying text-purple-400 text-2xl"></i>
+      </div>
+      <h3 class="text-xl font-bold text-white mb-3">Cultural Etiquette</h3>
+      <ul class="space-y-2 text-white/70 text-sm">
+       <li class="flex items-start gap-2"><i class="fas fa-check text-[#F7B801] mt-1 flex-shrink-0"></i> <span>Remove shoes before entering temples</span></li>
+       <li class="flex items-start gap-2"><i class="fas fa-check text-[#F7B801] mt-1 flex-shrink-0"></i> <span>Dress modestly at religious sites</span></li>
+       <li class="flex items-start gap-2"><i class="fas fa-check text-[#F7B801] mt-1 flex-shrink-0"></i> <span>Ask before photographing people</span></li>
+       <li class="flex items-start gap-2"><i class="fas fa-check text-[#F7B801] mt-1 flex-shrink-0"></i> <span>Greet with "Namaste" 🙏</span></li>
+      </ul>
+     </div><!-- Transport -->
+     <div class="bg-white/5 backdrop-blur-lg rounded-2xl p-6 hover:bg-white/10 transition-colors">
+      <div class="w-14 h-14 bg-blue-500/20 rounded-xl flex items-center justify-center mb-4"><i class="fas fa-train text-blue-400 text-2xl"></i>
+      </div>
+      <h3 class="text-xl font-bold text-white mb-3">Transportation</h3>
+      <ul class="space-y-2 text-white/70 text-sm">
+       <li class="flex items-start gap-2"><i class="fas fa-check text-[#F7B801] mt-1 flex-shrink-0"></i> <span>Book trains in advance on IRCTC</span></li>
+       <li class="flex items-start gap-2"><i class="fas fa-check text-[#F7B801] mt-1 flex-shrink-0"></i> <span>Use Uber/Ola for safe city travel</span></li>
+       <li class="flex items-start gap-2"><i class="fas fa-check text-[#F7B801] mt-1 flex-shrink-0"></i> <span>Try luxury buses for long distances</span></li>
+       <li class="flex items-start gap-2"><i class="fas fa-check text-[#F7B801] mt-1 flex-shrink-0"></i> <span>Domestic flights are affordable</span></li>
+      </ul>
+     </div><!-- Food -->
+     <div class="bg-white/5 backdrop-blur-lg rounded-2xl p-6 hover:bg-white/10 transition-colors">
+      <div class="w-14 h-14 bg-[#FF6B35]/20 rounded-xl flex items-center justify-center mb-4"><i class="fas fa-utensils text-[#FF6B35] text-2xl"></i>
+      </div>
+      <h3 class="text-xl font-bold text-white mb-3">Food &amp; Cuisine</h3>
+      <ul class="space-y-2 text-white/70 text-sm">
+       <li class="flex items-start gap-2"><i class="fas fa-check text-[#F7B801] mt-1 flex-shrink-0"></i> <span>Drink bottled water only</span></li>
+       <li class="flex items-start gap-2"><i class="fas fa-check text-[#F7B801] mt-1 flex-shrink-0"></i> <span>Start with mild spice levels</span></li>
+       <li class="flex items-start gap-2"><i class="fas fa-check text-[#F7B801] mt-1 flex-shrink-0"></i> <span>Try local street food at busy stalls</span></li>
+       <li class="flex items-start gap-2"><i class="fas fa-check text-[#F7B801] mt-1 flex-shrink-0"></i> <span>Each region has unique cuisine</span></li>
+      </ul>
+     </div>
+    </div>
+   </div>
+  </section><!-- Map Section -->
+  <section id="map" class="py-20 bg-[#FFF8F0]">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12"><span class="inline-block px-4 py-1 bg-[#FF6B35]/10 text-[#FF6B35] rounded-full text-sm font-medium mb-4"> Explore the Map </span>
+     <h2 class="font-display text-4xl md:text-5xl font-bold text-[#1A365D] mb-4">Discover India on Map</h2>
+     <p class="text-[#0D1B2A]/70 max-w-2xl mx-auto">Explore the vast expanse of India and plan your route across this incredible country.</p>
+    </div>
+    <div class="rounded-3xl overflow-hidden shadow-2xl"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15292889.71574366!2d72.87728479679065!3d20.59368403629256!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30635ff06b92b791%3A0xd78c4fa1854213a6!2sIndia!5e0!3m2!1sen!2sin!4v1699000000000!5m2!1sen!2sin" width="100%" height="500" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="w-full"> </iframe>
+    </div>
+   </div>
+  </section><!-- About Me Section -->
+  <section id="about" class="py-20 bg-gradient-to-br from-[#FFF8F0] to-[#FFE4D1]">
+   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12"><span class="inline-block px-4 py-1 bg-[#FF6B35]/10 text-[#FF6B35] rounded-full text-sm font-medium mb-4"> About the Developer </span>
+     <h2 class="font-display text-4xl md:text-5xl font-bold text-[#1A365D] mb-4">Meet the Creator</h2>
+     <p class="text-[#0D1B2A]/70 max-w-2xl mx-auto">Passionate about showcasing India's beauty through technology</p>
+    </div>
+    <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+     <div class="flex flex-col md:flex-row items-center md:items-start gap-8"><!-- Profile Avatar -->
+      <div class="flex-shrink-0">
+       <div class="w-32 h-32 rounded-full bg-gradient-to-br from-[#FF6B35] to-[#F7B801] flex items-center justify-center shadow-xl"><span class="text-6xl">👨‍💻</span>
+       </div>
+      </div><!-- Profile Content -->
+      <div class="flex-1 text-center md:text-left">
+       <h3 class="font-display text-3xl font-bold text-[#1A365D] mb-2">Itish Behera</h3>
+       <p class="text-[#FF6B35] font-semibold mb-4">BSc Computer Science Student</p>
+       <div class="inline-flex items-center gap-2 px-4 py-2 bg-[#1A365D]/5 rounded-full mb-6"><i class="fas fa-graduation-cap text-[#FF6B35]"></i> <span class="text-[#1A365D] font-medium">i Dream</span>
+       </div>
+       <p class="text-[#0D1B2A]/70 mb-6 leading-relaxed">A passionate computer science student dedicated to creating beautiful and functional web experiences. This project showcases the incredible diversity and beauty of India through modern web technologies. Built with love for both coding and traveling across this magnificent country.</p><!-- Contact Info -->
+       <div class="space-y-3">
+        <div class="flex items-center justify-center md:justify-start gap-3 text-[#0D1B2A]/70">
+         <div class="w-10 h-10 rounded-full bg-[#FF6B35]/10 flex items-center justify-center"><i class="fas fa-envelope text-[#FF6B35]"></i>
+         </div><a href="mailto:itishbehera121@gmail.com" class="hover:text-[#FF6B35] transition-colors font-medium"> itishbehera121@gmail.com </a>
+        </div>
+        <div class="flex items-center justify-center md:justify-start gap-3 text-[#0D1B2A]/70">
+         <div class="w-10 h-10 rounded-full bg-[#1A365D]/10 flex items-center justify-center"><i class="fas fa-code text-[#1A365D]"></i>
+         </div><span class="font-medium">Frontend Development Enthusiast</span>
+        </div>
+        <div class="flex items-center justify-center md:justify-start gap-3 text-[#0D1B2A]/70">
+         <div class="w-10 h-10 rounded-full bg-[#F7B801]/10 flex items-center justify-center"><i class="fas fa-map-marked-alt text-[#F7B801]"></i>
+         </div><span class="font-medium">India Travel Explorer</span>
+        </div>
+       </div><!-- Tech Stack -->
+       <div class="mt-8 pt-6 border-t border-[#1A365D]/10">
+        <h4 class="text-sm font-semibold text-[#1A365D] mb-3">Built With</h4>
+        <div class="flex flex-wrap justify-center md:justify-start gap-2"><span class="px-3 py-1 bg-orange-500/10 text-orange-600 rounded-full text-xs font-medium">HTML5</span> <span class="px-3 py-1 bg-blue-500/10 text-blue-600 rounded-full text-xs font-medium">CSS3</span> <span class="px-3 py-1 bg-yellow-500/10 text-yellow-600 rounded-full text-xs font-medium">JavaScript</span> <span class="px-3 py-1 bg-cyan-500/10 text-cyan-600 rounded-full text-xs font-medium">Tailwind CSS</span> <span class="px-3 py-1 bg-purple-500/10 text-purple-600 rounded-full text-xs font-medium">Responsive Design</span>
+        </div>
+       </div><!-- Social Links -->
+       <div class="mt-6 flex justify-center md:justify-start gap-3"><a href="mailto:itishbehera121@gmail.com" class="w-10 h-10 rounded-full bg-gradient-to-r from-[#FF6B35] to-[#F7B801] flex items-center justify-center text-white hover:opacity-90 transition-opacity" title="Email"> <i class="fas fa-envelope"></i> </a> <a href="#" class="w-10 h-10 rounded-full bg-[#1A365D] flex items-center justify-center text-white hover:bg-[#FF6B35] transition-colors" title="LinkedIn"> <i class="fab fa-linkedin-in"></i> </a> <a href="#" class="w-10 h-10 rounded-full bg-[#1A365D] flex items-center justify-center text-white hover:bg-[#FF6B35] transition-colors" title="GitHub"> <i class="fab fa-github"></i> </a>
+       </div>
+      </div>
+     </div><!-- Project Info Card -->
+     <div class="mt-8 p-6 bg-gradient-to-br from-[#1A365D] to-[#0D1B2A] rounded-2xl">
+      <div class="flex items-start gap-4">
+       <div class="w-12 h-12 rounded-xl bg-[#F7B801]/20 flex items-center justify-center flex-shrink-0"><i class="fas fa-lightbulb text-[#F7B801] text-xl"></i>
+       </div>
+       <div>
+        <h4 class="text-white font-bold mb-2">College Mini Project</h4>
+        <p class="text-white/70 text-sm leading-relaxed">This website was created as a college mini project to demonstrate frontend development skills and showcase India's incredible tourism destinations. Perfect for learning web development and exploring India's rich cultural heritage!</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Contact Section -->
+  <section id="contact" class="py-20 bg-gradient-to-br from-[#1A365D] to-[#0D1B2A]">
+   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12"><span class="inline-block px-4 py-1 bg-[#F7B801]/20 text-[#F7B801] rounded-full text-sm font-medium mb-4"> Get in Touch </span>
+     <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-4">Contact Us</h2>
+     <p class="text-white/70 max-w-2xl mx-auto">Have questions about traveling in India? We'd love to hear from you!</p>
+    </div>
+    <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 md:p-12">
+     <form id="contactForm" class="space-y-6">
+      <div class="grid md:grid-cols-2 gap-6">
+       <div><label for="name" class="block text-white font-medium mb-2">Your Name</label> <input type="text" id="name" required placeholder="Enter your name" class="w-full px-5 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/40 focus:border-[#FF6B35] focus:outline-none transition-colors">
+       </div>
+       <div><label for="email" class="block text-white font-medium mb-2">Email Address</label> <input type="email" id="email" required placeholder="Enter your email" class="w-full px-5 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/40 focus:border-[#FF6B35] focus:outline-none transition-colors">
+       </div>
+      </div>
+      <div><label for="subject" class="block text-white font-medium mb-2">Subject</label> <input type="text" id="subject" placeholder="What's this about?" class="w-full px-5 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/40 focus:border-[#FF6B35] focus:outline-none transition-colors">
+      </div>
+      <div><label for="message" class="block text-white font-medium mb-2">Message</label> <textarea id="message" required rows="5" placeholder="Tell us about your travel plans or questions..." class="w-full px-5 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/40 focus:border-[#FF6B35] focus:outline-none transition-colors resize-none"></textarea>
+      </div><button type="submit" class="w-full bg-gradient-to-r from-[#FF6B35] to-[#F7B801] text-white py-4 rounded-xl font-bold text-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2"> <i class="fas fa-paper-plane"></i> Send Message </button>
+     </form><!-- Success Message -->
+     <div id="contactSuccess" class="hidden mt-6 p-6 bg-green-500/20 border border-green-500/30 rounded-xl text-center"><i class="fas fa-check-circle text-green-400 text-4xl mb-3"></i>
+      <h3 class="text-xl font-bold text-white mb-2">Thank You!</h3>
+      <p class="text-white/70">Your message has been received. We'll get back to you soon!</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- Footer -->
+  <footer class="bg-[#0D1B2A] py-12">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-4 gap-8 mb-8">
+     <div>
+      <div class="flex items-center gap-2 mb-4"><span class="text-2xl">🇮🇳</span> <span class="font-display font-bold text-xl text-white">Incredible India</span>
+      </div>
+      <p class="text-white/60 text-sm">Your gateway to exploring the beauty, culture, and diversity of India.</p>
+     </div>
+     <div>
+      <h4 class="font-bold text-white mb-4">Quick Links</h4>
+      <ul class="space-y-2 text-white/60 text-sm">
+       <li><a href="#destinations" class="hover:text-[#FF6B35] transition-colors">Destinations</a></li>
+       <li><a href="#experiences" class="hover:text-[#FF6B35] transition-colors">Experiences</a></li>
+       <li><a href="#planner" class="hover:text-[#FF6B35] transition-colors">Budget Planner</a></li>
+       <li><a href="#tips" class="hover:text-[#FF6B35] transition-colors">Travel Tips</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="font-bold text-white mb-4">Popular Destinations</h4>
+      <ul class="space-y-2 text-white/60 text-sm">
+       <li><a href="#" class="hover:text-[#FF6B35] transition-colors">Goa</a></li>
+       <li><a href="#" class="hover:text-[#FF6B35] transition-colors">Kerala</a></li>
+       <li><a href="#" class="hover:text-[#FF6B35] transition-colors">Rajasthan</a></li>
+       <li><a href="#" class="hover:text-[#FF6B35] transition-colors">Ladakh</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="font-bold text-white mb-4">Connect With Us</h4>
+      <div class="flex gap-3"><a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white/70 hover:bg-[#FF6B35] hover:text-white transition-all"> <i class="fab fa-facebook-f"></i> </a> <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white/70 hover:bg-[#FF6B35] hover:text-white transition-all"> <i class="fab fa-instagram"></i> </a> <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white/70 hover:bg-[#FF6B35] hover:text-white transition-all"> <i class="fab fa-twitter"></i> </a> <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white/70 hover:bg-[#FF6B35] hover:text-white transition-all"> <i class="fab fa-youtube"></i> </a>
+      </div>
+     </div>
+    </div>
+    <div class="border-t border-white/10 pt-8 text-center">
+     <p class="text-white/50 text-sm mb-2">© 2024 Incredible India – College Mini Project. Made with ❤️ for India.</p>
+     <p class="text-white/40 text-xs">Developed by <a href="#about" class="text-[#FF6B35] hover:text-[#F7B801] transition-colors font-medium">Itish Behera</a> | BSc CS Student at i Dream</p>
+    </div>
+   </div>
+  </footer><!-- Destination Modal -->
+  <div id="destinationModal" class="fixed inset-0 z-50 hidden">
+   <div class="modal-backdrop absolute inset-0 bg-black/70" onclick="closeModal()"></div>
+   <div class="relative z-10 flex items-center justify-center min-h-full p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90%] overflow-auto shadow-2xl">
+     <div id="modalContent" class="p-6 md:p-8"><!-- Modal content will be generated by JavaScript -->
+     </div>
+    </div>
+   </div>
+  </div><!-- Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/95 flex items-center justify-center p-4"><button onclick="closeLightbox()" class="absolute top-6 right-6 text-white/80 hover:text-white text-3xl"> <i class="fas fa-times"></i> </button>
+   <div id="lightboxContent" class="max-w-4xl max-h-full"><!-- Lightbox content -->
+   </div>
+  </div>
+  <script>
+    // Configuration
+    const defaultConfig = {
+      hero_title: 'Incredible India',
+      hero_subtitle: 'Explore the beauty, culture, and diversity of India – Where every journey tells a story',
+      cta_button_text: 'Explore Destinations',
+      primary_color: '#FF6B35',
+      secondary_color: '#1A365D',
+      accent_color: '#F7B801',
+      background_color: '#FFF8F0',
+      text_color: '#0D1B2A'
+    };
+
+    let config = { ...defaultConfig };
+
+    // Destinations Data
+    const destinations = [
+      {
+        id: 'goa',
+        name: 'Goa',
+        category: 'beach',
+        tagline: 'Beach Paradise',
+        description: 'Sun, sand, and vibrant nightlife await in India\'s favorite beach destination.',
+        bestTime: 'November - February',
+        attractions: ['Baga Beach', 'Fort Aguada', 'Basilica of Bom Jesus', 'Dudhsagar Falls'],
+        thingsToDo: ['Water sports', 'Beach parties', 'Heritage walks', 'Spice plantation tours'],
+        highlights: 'Portuguese heritage, seafood cuisine, flea markets',
+        emoji: '🏖️',
+        gradient: 'from-cyan-400 to-blue-500'
+      },
+      {
+        id: 'kerala',
+        name: 'Kerala',
+        category: 'beach',
+        tagline: 'God\'s Own Country',
+        description: 'Serene backwaters, lush greenery, and Ayurvedic wellness retreats.',
+        bestTime: 'September - March',
+        attractions: ['Alleppey Backwaters', 'Munnar Tea Gardens', 'Periyar Wildlife', 'Kovalam Beach'],
+        thingsToDo: ['Houseboat cruise', 'Ayurvedic spa', 'Tea plantation visit', 'Kathakali show'],
+        highlights: 'Backwater cruises, traditional cuisine, elephant sanctuaries',
+        emoji: '🌴',
+        gradient: 'from-green-400 to-emerald-600'
+      },
+      {
+        id: 'jaipur',
+        name: 'Jaipur',
+        category: 'heritage',
+        tagline: 'The Pink City',
+        description: 'Royal palaces, majestic forts, and rich Rajasthani culture.',
+        bestTime: 'October - March',
+        attractions: ['Amber Fort', 'Hawa Mahal', 'City Palace', 'Jantar Mantar'],
+        thingsToDo: ['Elephant ride at Amber', 'Shopping at Johari Bazaar', 'Hot air balloon', 'Cultural show'],
+        highlights: 'Rajasthani cuisine, gemstone shopping, folk music',
+        emoji: '🏰',
+        gradient: 'from-pink-400 to-rose-600'
+      },
+      {
+        id: 'agra',
+        name: 'Agra',
+        category: 'heritage',
+        tagline: 'Home of the Taj',
+        description: 'Witness the eternal symbol of love - the magnificent Taj Mahal.',
+        bestTime: 'October - March',
+        attractions: ['Taj Mahal', 'Agra Fort', 'Fatehpur Sikri', 'Mehtab Bagh'],
+        thingsToDo: ['Sunrise at Taj', 'Marble inlay workshop', 'Mughlai food tour', 'Heritage walk'],
+        highlights: 'Mughal architecture, marble crafts, local petha sweets',
+        emoji: '🕌',
+        gradient: 'from-amber-200 to-orange-400'
+      },
+      {
+        id: 'delhi',
+        name: 'Delhi',
+        category: 'heritage',
+        tagline: 'Capital of India',
+        description: 'A perfect blend of ancient history and modern cosmopolitan culture.',
+        bestTime: 'October - March',
+        attractions: ['Red Fort', 'Qutub Minar', 'India Gate', 'Lotus Temple'],
+        thingsToDo: ['Old Delhi food walk', 'Chandni Chowk shopping', 'Humayun\'s Tomb visit', 'Akshardham tour'],
+        highlights: 'Street food, diverse cuisine, vibrant markets',
+        emoji: '🏛️',
+        gradient: 'from-red-400 to-orange-500'
+      },
+      {
+        id: 'manali',
+        name: 'Manali',
+        category: 'mountain',
+        tagline: 'Valley of the Gods',
+        description: 'Snow-capped peaks, adventure sports, and hippie vibes.',
+        bestTime: 'March - June, December - February',
+        attractions: ['Rohtang Pass', 'Solang Valley', 'Old Manali', 'Hadimba Temple'],
+        thingsToDo: ['Skiing', 'Paragliding', 'River rafting', 'Café hopping'],
+        highlights: 'Adventure sports, scenic drives, mountain trekking',
+        emoji: '🏔️',
+        gradient: 'from-blue-300 to-indigo-500'
+      },
+      {
+        id: 'shimla',
+        name: 'Shimla',
+        category: 'mountain',
+        tagline: 'Queen of Hills',
+        description: 'Colonial charm, toy train, and panoramic Himalayan views.',
+        bestTime: 'March - June, December - February',
+        attractions: ['Mall Road', 'Ridge', 'Jakhoo Temple', 'Kufri'],
+        thingsToDo: ['Toy train ride', 'Mall Road walk', 'Ice skating', 'Colonial heritage tour'],
+        highlights: 'British architecture, apple orchards, scenic railways',
+        emoji: '🚂',
+        gradient: 'from-slate-400 to-blue-600'
+      },
+      {
+        id: 'ladakh',
+        name: 'Leh-Ladakh',
+        category: 'mountain',
+        tagline: 'Land of High Passes',
+        description: 'Surreal landscapes, ancient monasteries, and ultimate road trips.',
+        bestTime: 'May - September',
+        attractions: ['Pangong Lake', 'Nubra Valley', 'Magnetic Hill', 'Thiksey Monastery'],
+        thingsToDo: ['Bike trip', 'Monastery visits', 'Camel safari', 'Stargazing'],
+        highlights: 'Buddhist culture, highest motorable roads, stunning photography',
+        emoji: '🗻',
+        gradient: 'from-sky-400 to-blue-700'
+      },
+      {
+        id: 'varanasi',
+        name: 'Varanasi',
+        category: 'spiritual',
+        tagline: 'Spiritual Capital',
+        description: 'The oldest living city, where spirituality meets the sacred Ganges.',
+        bestTime: 'October - March',
+        attractions: ['Dashashwamedh Ghat', 'Kashi Vishwanath', 'Sarnath', 'Assi Ghat'],
+        thingsToDo: ['Ganga Aarti', 'Boat ride at sunrise', 'Temple visits', 'Silk shopping'],
+        highlights: 'Ancient rituals, Banarasi silk, street food',
+        emoji: '🕉️',
+        gradient: 'from-orange-400 to-red-500'
+      },
+      {
+        id: 'rishikesh',
+        name: 'Rishikesh',
+        category: 'spiritual',
+        tagline: 'Yoga Capital',
+        description: 'World yoga capital nestled in the Himalayan foothills by the Ganges.',
+        bestTime: 'September - November, February - May',
+        attractions: ['Laxman Jhula', 'Ram Jhula', 'Triveni Ghat', 'Beatles Ashram'],
+        thingsToDo: ['Yoga retreat', 'River rafting', 'Bungee jumping', 'Meditation sessions'],
+        highlights: 'Yoga & wellness, adventure sports, ashram stays',
+        emoji: '🧘',
+        gradient: 'from-teal-400 to-green-600'
+      },
+      {
+        id: 'udaipur',
+        name: 'Udaipur',
+        category: 'heritage',
+        tagline: 'City of Lakes',
+        description: 'Romantic lakes, floating palaces, and royal Rajasthani grandeur.',
+        bestTime: 'September - March',
+        attractions: ['Lake Pichola', 'City Palace', 'Jag Mandir', 'Saheliyon ki Bari'],
+        thingsToDo: ['Lake boat ride', 'Palace tour', 'Puppet show', 'Traditional dinner'],
+        highlights: 'Lakeside dining, miniature paintings, Mewari cuisine',
+        emoji: '💎',
+        gradient: 'from-blue-400 to-purple-500'
+      },
+      {
+        id: 'mumbai',
+        name: 'Mumbai',
+        category: 'heritage',
+        tagline: 'City of Dreams',
+        description: 'Bollywood glamour, colonial architecture, and unstoppable energy.',
+        bestTime: 'November - February',
+        attractions: ['Gateway of India', 'Marine Drive', 'Elephanta Caves', 'Colaba'],
+        thingsToDo: ['Street food tour', 'Heritage walk', 'Bollywood tour', 'Beach sunset'],
+        highlights: 'Vada pav, nightlife, art galleries, film city',
+        emoji: '🌆',
+        gradient: 'from-yellow-400 to-orange-500'
+      },
+      {
+        id: 'kolkata',
+        name: 'Kolkata',
+        category: 'heritage',
+        tagline: 'City of Joy',
+        description: 'Cultural capital with colonial charm, art, and delectable cuisine.',
+        bestTime: 'October - March',
+        attractions: ['Victoria Memorial', 'Howrah Bridge', 'Park Street', 'Kumartuli'],
+        thingsToDo: ['Tram ride', 'Colonial heritage tour', 'Sweet shop hopping', 'Book Fair visit'],
+        highlights: 'Bengali sweets, Durga Puja, literary heritage',
+        emoji: '🎭',
+        gradient: 'from-yellow-300 to-amber-500'
+      },
+      {
+        id: 'darjeeling',
+        name: 'Darjeeling',
+        category: 'mountain',
+        tagline: 'Queen of Hills',
+        description: 'World-famous tea, toy train, and breathtaking Himalayan sunrises.',
+        bestTime: 'March - May, September - November',
+        attractions: ['Tiger Hill', 'Batasia Loop', 'Tea Gardens', 'Peace Pagoda'],
+        thingsToDo: ['Toy train ride', 'Tea tasting', 'Sunrise at Tiger Hill', 'Monastery visit'],
+        highlights: 'Darjeeling tea, Kanchenjunga views, Tibetan culture',
+        emoji: '🍵',
+        gradient: 'from-green-300 to-emerald-500'
+      },
+      {
+        id: 'andaman',
+        name: 'Andaman & Nicobar',
+        category: 'beach',
+        tagline: 'Tropical Paradise',
+        description: 'Pristine beaches, crystal waters, and world-class diving spots.',
+        bestTime: 'October - May',
+        attractions: ['Radhanagar Beach', 'Cellular Jail', 'Havelock Island', 'Ross Island'],
+        thingsToDo: ['Scuba diving', 'Snorkeling', 'Glass-bottom boat', 'Sea walking'],
+        highlights: 'Marine life, coral reefs, historical significance',
+        emoji: '🐠',
+        gradient: 'from-cyan-300 to-blue-600'
+      }
+    ];
+
+    // Experience Content
+    const experiences = {
+      beaches: {
+        title: 'Coastal Paradise',
+        description: 'India\'s 7,500+ km coastline offers some of the world\'s most beautiful beaches.',
+        items: [
+          { icon: '🏖️', name: 'Goa Beaches', desc: 'Party vibes & Portuguese heritage' },
+          { icon: '🌅', name: 'Kerala Coast', desc: 'Serene backwaters & houseboats' },
+          { icon: '🐚', name: 'Andaman Islands', desc: 'Pristine coral reefs & diving' },
+          { icon: '🌊', name: 'Karnataka Coast', desc: 'Temple beaches & seafood' }
+        ]
+      },
+      hills: {
+        title: 'Mountain Escapes',
+        description: 'From the mighty Himalayas to the Western Ghats, discover India\'s hill stations.',
+        items: [
+          { icon: '🏔️', name: 'Ladakh', desc: 'High-altitude desert landscapes' },
+          { icon: '❄️', name: 'Manali-Shimla', desc: 'Snow-capped adventures' },
+          { icon: '🍵', name: 'Darjeeling', desc: 'Tea gardens & toy trains' },
+          { icon: '🌸', name: 'Munnar', desc: 'Rolling tea plantations' }
+        ]
+      },
+      heritage: {
+        title: 'Living History',
+        description: 'Walk through 5000 years of civilization with India\'s UNESCO World Heritage sites.',
+        items: [
+          { icon: '🕌', name: 'Taj Mahal', desc: 'Monument of eternal love' },
+          { icon: '🏰', name: 'Rajasthan Forts', desc: 'Royal Rajput heritage' },
+          { icon: '🛕', name: 'Ancient Temples', desc: 'Architectural marvels' },
+          { icon: '🏛��', name: 'Colonial Cities', desc: 'British-era buildings' }
+        ]
+      },
+      spiritual: {
+        title: 'Soul Journey',
+        description: 'Experience spiritual enlightenment at India\'s sacred destinations.',
+        items: [
+          { icon: '🕉️', name: 'Varanasi', desc: 'Oldest living city on Earth' },
+          { icon: '🧘', name: 'Rishikesh', desc: 'World yoga capital' },
+          { icon: '☸️', name: 'Bodh Gaya', desc: 'Buddha\'s enlightenment site' },
+          { icon: '✝️', name: 'Goa Churches', desc: 'Portuguese Christian heritage' }
+        ]
+      },
+      adventure: {
+        title: 'Adrenaline Rush',
+        description: 'Push your limits with thrilling adventures across India\'s diverse terrain.',
+        items: [
+          { icon: '🏂', name: 'Skiing', desc: 'Gulmarg & Auli slopes' },
+          { icon: '����', name: 'River Rafting', desc: 'Rishikesh rapids' },
+          { icon: '🪂', name: 'Paragliding', desc: 'Bir Billing & Manali' },
+          { icon: '🧗', name: 'Trekking', desc: 'Himalayan expeditions' }
+        ]
+      }
+    };
+
+    // Gallery Images
+    const galleryImages = [
+      { emoji: '🕌', title: 'Taj Mahal', color: 'from-amber-200 to-orange-300' },
+      { emoji: '🏖️', title: 'Goa Beach', color: 'from-cyan-300 to-blue-400' },
+      { emoji: '🏔️', title: 'Himalayan Peaks', color: 'from-slate-200 to-blue-300' },
+      { emoji: '🌴', title: 'Kerala Backwaters', color: 'from-green-300 to-emerald-400' },
+      { emoji: '🏰', title: 'Jaipur Palace', color: 'from-pink-300 to-rose-400' },
+      { emoji: '🕉️', title: 'Varanasi Ghats', color: 'from-orange-300 to-red-400' },
+      { emoji: '🐘', title: 'Wildlife Safari', color: 'from-amber-300 to-yellow-400' },
+      { emoji: '🍵', title: 'Darjeeling Tea', color: 'from-green-200 to-emerald-300' }
+    ];
+
+    // Budget Data
+    const budgetData = {
+      goa: { budget: 2500, standard: 5000, luxury: 12000 },
+      kerala: { budget: 2800, standard: 5500, luxury: 15000 },
+      jaipur: { budget: 2000, standard: 4500, luxury: 10000 },
+      agra: { budget: 1800, standard: 4000, luxury: 9000 },
+      delhi: { budget: 2200, standard: 5000, luxury: 12000 },
+      manali: { budget: 2500, standard: 5000, luxury: 12000 },
+      shimla: { budget: 2200, standard: 4500, luxury: 10000 },
+      ladakh: { budget: 3500, standard: 7000, luxury: 18000 },
+      varanasi: { budget: 1500, standard: 3500, luxury: 8000 },
+      rishikesh: { budget: 1800, standard: 4000, luxury: 9000 },
+      udaipur: { budget: 2200, standard: 5000, luxury: 14000 },
+      mumbai: { budget: 2800, standard: 6000, luxury: 15000 },
+      kolkata: { budget: 1800, standard: 4000, luxury: 10000 },
+      darjeeling: { budget: 2000, standard: 4500, luxury: 10000 },
+      andaman: { budget: 4000, standard: 8000, luxury: 20000 }
+    };
+
+    // Initialize
+    function init() {
+      renderDestinations('all');
+      showExperience('beaches');
+      renderGallery();
+      setupEventListeners();
+      setupScrollEffects();
+    }
+
+    // Render Destinations
+    function renderDestinations(filter) {
+      const grid = document.getElementById('destinationsGrid');
+      const filtered = filter === 'all' 
+        ? destinations 
+        : destinations.filter(d => d.category === filter);
+      
+      grid.innerHTML = filtered.map(dest => `
+        <div class="destination-card group bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer" 
+             data-category="${dest.category}"
+             onclick="openModal('${dest.id}')">
+          <div class="relative h-48 overflow-hidden">
+            <div class="card-image absolute inset-0 bg-gradient-to-br ${dest.gradient} transition-transform duration-500 flex items-center justify-center">
+              <span class="text-6xl">${dest.emoji}</span>
+            </div>
+            <div class="card-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity flex items-center justify-center">
+              <span class="text-white font-semibold">View Details</span>
+            </div>
+            <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium text-[#1A365D]">
+              ${dest.category.charAt(0).toUpperCase() + dest.category.slice(1)}
+            </div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-xl font-bold text-[#1A365D] mb-1">${dest.name}</h3>
+            <p class="text-[#FF6B35] text-sm font-medium mb-2">${dest.tagline}</p>
+            <p class="text-[#0D1B2A]/60 text-sm line-clamp-2">${dest.description}</p>
+            <button class="mt-4 w-full py-2 border-2 border-[#1A365D] text-[#1A365D] rounded-lg font-medium hover:bg-[#1A365D] hover:text-white transition-colors">
+              Explore
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Filter Destinations
+    function filterDestinations(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-[#1A365D]', 'text-white');
+        btn.classList.add('bg-white', 'text-[#1A365D]');
+      });
+      
+      const activeBtn = document.querySelector(`[data-filter="${category}"]`);
+      activeBtn.classList.add('active', 'bg-[#1A365D]', 'text-white');
+      activeBtn.classList.remove('bg-white', 'text-[#1A365D]');
+      
+      renderDestinations(category);
+    }
+
+    // Show Experience Tab
+    function showExperience(tab) {
+      document.querySelectorAll('.exp-tab').forEach(t => {
+        t.classList.remove('bg-[#FF6B35]');
+        t.classList.add('bg-white/10', 'text-white/80');
+      });
+      
+      const activeTab = document.querySelector(`[data-tab="${tab}"]`);
+      activeTab.classList.add('bg-[#FF6B35]');
+      activeTab.classList.remove('bg-white/10', 'text-white/80');
+      activeTab.classList.add('text-white');
+      
+      const exp = experiences[tab];
+      document.getElementById('experienceContent').innerHTML = `
+        <div class="tab-content">
+          <h3 class="text-2xl font-bold text-white mb-3">${exp.title}</h3>
+          <p class="text-white/70 mb-8">${exp.description}</p>
+          <div class="grid md:grid-cols-2 gap-4">
+            ${exp.items.map(item => `
+              <div class="flex items-start gap-4 p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors">
+                <span class="text-4xl">${item.icon}</span>
+                <div>
+                  <h4 class="font-semibold text-white">${item.name}</h4>
+                  <p class="text-white/60 text-sm">${item.desc}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // Render Gallery
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = galleryImages.map((img, i) => `
+        <div class="gallery-item relative aspect-square rounded-xl overflow-hidden cursor-pointer shadow-lg"
+             onclick="openLightbox(${i})">
+          <div class="absolute inset-0 bg-gradient-to-br ${img.color} flex items-center justify-center">
+            <span class="text-5xl md:text-6xl">${img.emoji}</span>
+          </div>
+          <div class="absolute inset-0 bg-black/0 hover:bg-black/30 transition-colors flex items-end p-4">
+            <span class="text-white font-semibold opacity-0 group-hover:opacity-100 transition-opacity">${img.title}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Modal Functions
+    function openModal(id) {
+      const dest = destinations.find(d => d.id === id);
+      if (!dest) return;
+      
+      document.getElementById('modalContent').innerHTML = `
+        <div class="relative">
+          <button onclick="closeModal()" class="absolute top-0 right-0 w-10 h-10 rounded-full bg-[#1A365D]/10 hover:bg-[#1A365D]/20 flex items-center justify-center transition-colors">
+            <i class="fas fa-times text-[#1A365D]"></i>
+          </button>
+          
+          <div class="h-40 bg-gradient-to-br ${dest.gradient} rounded-2xl flex items-center justify-center mb-6">
+            <span class="text-7xl">${dest.emoji}</span>
+          </div>
+          
+          <span class="inline-block px-3 py-1 bg-[#FF6B35]/10 text-[#FF6B35] rounded-full text-sm font-medium mb-2">
+            ${dest.category.charAt(0).toUpperCase() + dest.category.slice(1)}
+          </span>
+          
+          <h2 class="font-display text-3xl font-bold text-[#1A365D] mb-2">${dest.name}</h2>
+          <p class="text-[#FF6B35] font-medium mb-4">${dest.tagline}</p>
+          <p class="text-[#0D1B2A]/70 mb-6">${dest.description}</p>
+          
+          <div class="grid md:grid-cols-2 gap-6 mb-6">
+            <div class="bg-[#FFF8F0] rounded-xl p-4">
+              <h4 class="font-semibold text-[#1A365D] mb-2 flex items-center gap-2">
+                <i class="fas fa-calendar-alt text-[#FF6B35]"></i>Best Time to Visit
+              </h4>
+              <p class="text-[#0D1B2A]/70">${dest.bestTime}</p>
+            </div>
+            <div class="bg-[#FFF8F0] rounded-xl p-4">
+              <h4 class="font-semibold text-[#1A365D] mb-2 flex items-center gap-2">
+                <i class="fas fa-star text-[#FF6B35]"></i>Highlights
+              </h4>
+              <p class="text-[#0D1B2A]/70">${dest.highlights}</p>
+            </div>
+          </div>
+          
+          <div class="mb-6">
+            <h4 class="font-semibold text-[#1A365D] mb-3 flex items-center gap-2">
+              <i class="fas fa-map-marker-alt text-[#FF6B35]"></i>Top Attractions
+            </h4>
+            <div class="flex flex-wrap gap-2">
+              ${dest.attractions.map(a => `
+                <span class="px-3 py-1 bg-[#1A365D]/10 text-[#1A365D] rounded-full text-sm">${a}</span>
+              `).join('')}
+            </div>
+          </div>
+          
+          <div>
+            <h4 class="font-semibold text-[#1A365D] mb-3 flex items-center gap-2">
+              <i class="fas fa-hiking text-[#FF6B35]"></i>Things to Do
+            </h4>
+            <div class="grid grid-cols-2 gap-2">
+              ${dest.thingsToDo.map(t => `
+                <div class="flex items-center gap-2 text-sm text-[#0D1B2A]/70">
+                  <i class="fas fa-check-circle text-[#F7B801]"></i>
+                  <span>${t}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+      
+      document.getElementById('destinationModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('destinationModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Lightbox Functions
+    function openLightbox(index) {
+      const img = galleryImages[index];
+      document.getElementById('lightboxContent').innerHTML = `
+        <div class="text-center">
+          <div class="w-64 h-64 md:w-96 md:h-96 bg-gradient-to-br ${img.color} rounded-3xl flex items-center justify-center mx-auto mb-6">
+            <span class="text-8xl md:text-9xl">${img.emoji}</span>
+          </div>
+          <h3 class="text-2xl font-bold text-white">${img.title}</h3>
+        </div>
+      `;
+      document.getElementById('lightbox').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Event Listeners
+    function setupEventListeners() {
+      // Mobile menu
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.toggle('hidden');
+      });
+      
+      // Close mobile menu on link click
+      document.querySelectorAll('#mobileMenu a').forEach(link => {
+        link.addEventListener('click', () => {
+          document.getElementById('mobileMenu').classList.add('hidden');
+        });
+      });
+      
+      // Budget form
+      document.getElementById('budgetForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        calculateBudget();
+      });
+      
+      // Contact form
+      document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        document.getElementById('contactSuccess').classList.remove('hidden');
+        this.reset();
+        setTimeout(() => {
+          document.getElementById('contactSuccess').classList.add('hidden');
+        }, 5000);
+      });
+      
+      // Dark mode toggle
+      document.getElementById('darkModeToggle').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark-mode');
+        const icon = document.querySelector('#darkModeToggle i');
+        icon.classList.toggle('fa-moon');
+        icon.classList.toggle('fa-sun');
+      });
+      
+      // ESC key for modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal();
+          closeLightbox();
+        }
+      });
+    }
+
+    // Scroll Effects
+    function setupScrollEffects() {
+      window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollY / docHeight;
+        
+        document.getElementById('scrollProgress').style.transform = `scaleX(${progress})`;
+        
+        const navbar = document.getElementById('navbar');
+        if (scrollY > 100) {
+          navbar.classList.add('bg-[#1A365D]/95', 'backdrop-blur-lg', 'shadow-lg');
+        } else {
+          navbar.classList.remove('bg-[#1A365D]/95', 'backdrop-blur-lg', 'shadow-lg');
+        }
+      });
+    }
+
+    // Budget Calculator
+    function updateDaysDisplay() {
+      document.getElementById('daysDisplay').textContent = document.getElementById('days').value;
+    }
+
+    function calculateBudget() {
+      const dest = document.getElementById('destination').value;
+      const days = parseInt(document.getElementById('days').value);
+      const travelType = document.querySelector('input[name="travelType"]:checked').value;
+      
+      if (!dest) {
+        const resultDiv = document.getElementById('budgetResult');
+        resultDiv.innerHTML = `
+          <div class="text-center py-4">
+            <i class="fas fa-exclamation-circle text-[#F7B801] text-3xl mb-2"></i>
+            <p class="text-white">Please select a destination first!</p>
+          </div>
+        `;
+        resultDiv.classList.remove('hidden');
+        return;
+      }
+      
+      const rates = budgetData[dest];
+      const dailyRate = rates[travelType];
+      
+      const accommodation = Math.round(dailyRate * 0.4 * days);
+      const food = Math.round(dailyRate * 0.25 * days);
+      const transport = Math.round(dailyRate * 0.2 * days);
+      const activities = Math.round(dailyRate * 0.15 * days);
+      const total = accommodation + food + transport + activities;
+      
+      document.getElementById('accCost').textContent = `₹${accommodation.toLocaleString()}`;
+      document.getElementById('foodCost').textContent = `₹${food.toLocaleString()}`;
+      document.getElementById('transCost').textContent = `₹${transport.toLocaleString()}`;
+      document.getElementById('actCost').textContent = `₹${activities.toLocaleString()}`;
+      document.getElementById('totalCost').textContent = `₹${total.toLocaleString()}`;
+      
+      document.getElementById('budgetResult').classList.remove('hidden');
+    }
+
+    // Element SDK Integration
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...config, ...newConfig };
+          
+          const heroTitle = document.getElementById('heroTitle');
+          const heroSubtitle = document.getElementById('heroSubtitle');
+          const ctaButton = document.getElementById('ctaButton');
+          
+          if (heroTitle) heroTitle.textContent = config.hero_title || defaultConfig.hero_title;
+          if (heroSubtitle) heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+          if (ctaButton) {
+            ctaButton.innerHTML = `<span>${config.cta_button_text || defaultConfig.cta_button_text}</span><i class="fas fa-arrow-right"></i>`;
+          }
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => {
+                config.primary_color = value;
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_color || defaultConfig.secondary_color,
+              set: (value) => {
+                config.secondary_color = value;
+                window.elementSdk.setConfig({ secondary_color: value });
+              }
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (value) => {
+                config.accent_color = value;
+                window.elementSdk.setConfig({ accent_color: value });
+              }
+            },
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['hero_title', config.hero_title || defaultConfig.hero_title],
+          ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+          ['cta_button_text', config.cta_button_text || defaultConfig.cta_button_text]
+        ])
+      });
+    }
+
+    // Initialize on load
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c5fdaf5949c7a0a',t:'MTc2OTc2NDQyNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
